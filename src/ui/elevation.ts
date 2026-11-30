@@ -139,13 +139,14 @@ function renderDimensionsMarkup(geo: WallGeometry, unit: Unit, isDark: boolean, 
     }
 
     for (let i = 0; i < sl.numPanels; i++) {
+      const pWidth = sl.panelWidths?.[i] ?? sl.panelWidth;
       const x1 = geo.isBoardAndBatten ? sl.segment.startX + geo.trimWidth + i * (sl.panelWidth + geo.trimWidth) : curX;
-      const x2 = x1 + sl.panelWidth;
+      const x2 = x1 + pWidth;
       d += `
         <line x1="${x1}" y1="${botY}" x2="${x2}" y2="${botY}" stroke="${lineCol}" stroke-width="${strokeMain}" />
         <line x1="${x1}" y1="${botY - tick}" x2="${x1}" y2="${botY + tick}" stroke="${lineCol}" stroke-width="${strokeMain}" />
         <line x1="${x2}" y1="${botY - tick}" x2="${x2}" y2="${botY + tick}" stroke="${lineCol}" stroke-width="${strokeMain}" />
-        ${renderPillBadge((x1 + x2) / 2, botY, formatLength(sl.panelWidth, unit), fontMain, badgeBg, badgeBorder, textCol, strokeThin)}
+        ${renderPillBadge((x1 + x2) / 2, botY, formatLength(pWidth, unit), fontMain, badgeBg, badgeBorder, textCol, strokeThin)}
       `;
 
       if (!geo.isBoardAndBatten && i < sl.numPanels - 1) {
@@ -441,9 +442,13 @@ export function renderElevation(container: HTMLElement, snap: ComputedSnapshot):
 
   // Toolbar summary & live zoom percentage
   const summaryEl = container.querySelector<HTMLElement>('#canvas-summary')!;
+  const asymWidths = geo.segmentLayouts[0]?.panelWidths;
+  const widthLabel = asymWidths
+    ? asymWidths.map((pw) => formatLength(pw, unit)).join(' / ')
+    : formatLength(geo.panelWidth, unit);
   summaryEl.innerHTML =
     `<strong>${escHtml(w.name)}</strong> &bull; ${geo.numPanels} ${geo.isBoardAndBatten ? 'Bays' : 'Panels'} ` +
-    `(${geo.segments.length > 1 ? `${geo.segments.length} spans &bull; ` : ''}W: <strong>${escHtml(formatLength(geo.panelWidth, unit))}</strong>, ` +
+    `(${geo.segments.length > 1 ? `${geo.segments.length} spans &bull; ` : ''}W: <strong>${escHtml(widthLabel)}</strong>, ` +
     `H: <strong>${escHtml(formatLength(geo.panelHeight, unit))}</strong>, Gap: <strong>${escHtml(formatLength(geo.spacing, unit))}</strong>)` +
     (isColourDrench ? ` &bull; <span>Colour Drench</span>` : '');
 

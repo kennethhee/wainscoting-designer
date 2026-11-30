@@ -799,16 +799,110 @@ table.data-table th {
 
 /* Responsive */
 @media (max-width: 900px) {
-  .workspace {
-    grid-template-columns: 1fr;
-    overflow-y: auto;
+  html,
+  body {
+    height: auto;
+    overflow-x: hidden;
   }
-  .sidebar {
-    border-right: none;
-    border-bottom: 1px solid var(--border-subtle);
+  .app-shell {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+  .app-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .header-controls {
+    width: 100%;
+    gap: 6px;
+  }
+  #preset-select {
+    flex: 1 1 200px;
+    width: auto !important;
+  }
+  .workspace {
+    display: flex;
+    flex-direction: column;
+    overflow: visible;
+  }
+  /* Show elevation + cut list first on mobile so users don't scroll past all inputs */
+  .main-stage {
+    order: -1;
+    overflow: visible;
+  }
+  .canvas-section {
+    flex: none;
+    height: 46vh;
+    min-height: 300px;
+    max-height: 460px;
+  }
+  .canvas-toolbar {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  .canvas-hint {
+    display: none;
   }
   .output-drawer {
     height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+  .output-drawer.collapsed {
+    height: 44px;
+    overflow: hidden;
+  }
+  .drawer-tabs {
+    padding: 0 8px;
+    gap: 6px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .drawer-tab-btn {
+    white-space: nowrap;
+    padding: 10px 10px;
+  }
+  .drawer-content {
+    overflow-y: visible;
+    padding: 12px;
+  }
+  .sidebar {
+    border-right: none;
+    border-top: 1px solid var(--border-strong);
+    overflow-y: visible;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .brand-subtitle,
+  .autosave-pill,
+  #btn-export-json,
+  #btn-import-json,
+  #btn-print {
+    display: none;
+  }
+  /* Prevent iOS Safari auto-zoom on form focus */
+  input[type='text'],
+  input[type='number'],
+  select {
+    font-size: 16px;
+    padding: 8px 10px;
+  }
+  .btn {
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+  .canvas-section {
+    height: 42vh;
+    min-height: 270px;
+  }
+  .stock-controls .form-group {
+    width: 100%;
+  }
+  .materials-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
