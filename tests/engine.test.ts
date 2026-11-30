@@ -12,6 +12,7 @@ import {
   computePaintArea,
   computeProjectTotals,
   computeWallGeometry,
+  createMasterBedroomProject,
   createStarterProject,
   createWall,
   displayToMm,
@@ -296,5 +297,17 @@ describe('Migrations & Catalog Provenance', () => {
     expect(TV_PRESETS['55_canvas']?.verified).toBe(true);
     expect(TV_PRESETS['75_canvas']?.verified).toBe(false);
     expect(PAINT_PRESETS.dulux_antique_white?.hex).toBe('#f4efe6');
+  });
+
+  it('builds the Master Bedroom preset with 3700mm headboard wall and 4600mm shared wall', () => {
+    const master = createMasterBedroomProject();
+    expect(master.walls).toHaveLength(2);
+    expect(master.walls[0]?.wallLength).toBe(3700);
+    expect(master.walls[1]?.wallLength).toBe(4600);
+    expect(master.walls[0]?.obstacles).toHaveLength(3);
+    for (const obs of master.walls[0]!.obstacles) {
+      expect(obs.x).toBeGreaterThanOrEqual(0);
+      expect(obs.x + obs.width).toBeLessThanOrEqual(3700);
+    }
   });
 });

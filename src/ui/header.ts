@@ -35,6 +35,7 @@ export function initHeader(headerEl: HTMLElement): void {
         <option value="">Load Preset / Project...</option>
         <optgroup label="Project">
           <option value="project:starter">Reset to Feature Wall + 55&quot; TV</option>
+          <option value="project:master_bedroom">Master Bedroom (3700mm &times; 4600mm)</option>
         </optgroup>
         <optgroup label="Architectural Styles (Active Wall)">
           ${styleOptions}
@@ -94,6 +95,8 @@ export function initHeader(headerEl: HTMLElement): void {
     if (!val) return;
     if (val === 'project:stanhope_gardens') {
       store.loadProjectPreset('stanhope_gardens');
+    } else if (val === 'project:master_bedroom') {
+      store.loadProjectPreset('master_bedroom');
     } else if (val === 'project:starter') {
       store.loadProjectPreset('starter');
     } else if (val.startsWith('style:')) {

@@ -271,6 +271,49 @@ function renderObstacleSvg(obs: Obstacle, geo: WallGeometry, unit: Unit, isSelec
   }
 
   if (obs.type === 'furniture') {
+    if (/\bbed\b|headboard/i.test(obs.name)) {
+      const mattressTopY = svgY + Math.round(obs.height * 0.5);
+      const baseTopY = svgY + Math.round(obs.height * 0.72);
+      const strokeCol = strokeSel ?? '#8c8174';
+      return `
+        <g class="svg-obstacle" data-obs-id="${escHtml(obs.id)}" data-tooltip="${escHtml(tip)}" opacity="0.88">
+          <!-- Upholstered headboard -->
+          <rect x="${obs.x}" y="${svgY}" width="${obs.width}" height="${obs.height}" rx="42" fill="#d6cec2" stroke="${strokeCol}" stroke-width="${isSelected ? selStrokeW : 4}" />
+          <!-- Pillows -->
+          <rect x="${obs.x + obs.width * 0.09}" y="${mattressTopY - 190}" width="${obs.width * 0.38}" height="190" rx="28" fill="#f7f5f0" stroke="#b8afa2" stroke-width="2.5" />
+          <rect x="${obs.x + obs.width * 0.53}" y="${mattressTopY - 190}" width="${obs.width * 0.38}" height="190" rx="28" fill="#f7f5f0" stroke="#b8afa2" stroke-width="2.5" />
+          <!-- Mattress & upholstered base -->
+          <rect x="${obs.x + 20}" y="${mattressTopY}" width="${obs.width - 40}" height="${baseTopY - mattressTopY}" rx="12" fill="#fbfaf7" stroke="#b8afa2" stroke-width="2.5" />
+          <rect x="${obs.x}" y="${baseTopY}" width="${obs.width}" height="${svgY + obs.height - baseTopY}" rx="8" fill="#c7beb2" stroke="${strokeCol}" stroke-width="3" />
+          <text x="${obs.x + obs.width / 2}" y="${svgY - 16}" font-size="${Math.round(u * 0.56)}" font-family="Inter, sans-serif" fill="#574e44" text-anchor="middle" font-weight="600">${escHtml(obs.name)}</text>
+        </g>
+      `;
+    }
+
+    if (/bedside|nightstand|chamonix|arlen/i.test(obs.name)) {
+      const legH = Math.round(obs.height * 0.28);
+      const bodyH = obs.height - legH;
+      const bodyY = svgY;
+      const legTopY = bodyY + bodyH;
+      const drawerH = (bodyH - 36) / 2;
+      const strokeCol = strokeSel ?? '#5c3e1e';
+      return `
+        <g class="svg-obstacle" data-obs-id="${escHtml(obs.id)}" data-tooltip="${escHtml(tip)}" opacity="0.9">
+          <!-- Cylindrical corner legs -->
+          <rect x="${obs.x + 18}" y="${legTopY}" width="36" height="${legH}" rx="10" fill="#8d6639" stroke="${strokeCol}" stroke-width="2.5" />
+          <rect x="${obs.x + obs.width - 54}" y="${legTopY}" width="36" height="${legH}" rx="10" fill="#8d6639" stroke="${strokeCol}" stroke-width="2.5" />
+          <!-- Main carcass -->
+          <rect x="${obs.x}" y="${bodyY}" width="${obs.width}" height="${bodyH}" rx="14" fill="#9c734c" stroke="${strokeCol}" stroke-width="${isSelected ? selStrokeW : 4}" />
+          <!-- Two drawers + brass knobs -->
+          <rect x="${obs.x + 20}" y="${bodyY + 14}" width="${obs.width - 40}" height="${drawerH - 6}" rx="4" fill="#aa8058" stroke="#6d4d2a" stroke-width="2" />
+          <rect x="${obs.x + 20}" y="${bodyY + 20 + drawerH}" width="${obs.width - 40}" height="${drawerH - 6}" rx="4" fill="#aa8058" stroke="#6d4d2a" stroke-width="2" />
+          <circle cx="${obs.x + obs.width / 2}" cy="${bodyY + 14 + (drawerH - 6) / 2}" r="11" fill="#d4af37" stroke="#5c3e1e" stroke-width="1.5" />
+          <circle cx="${obs.x + obs.width / 2}" cy="${bodyY + 20 + drawerH + (drawerH - 6) / 2}" r="11" fill="#d4af37" stroke="#5c3e1e" stroke-width="1.5" />
+          <text x="${obs.x + obs.width / 2}" y="${bodyY - 14}" font-size="${Math.round(u * 0.48)}" font-family="Inter, sans-serif" fill="#78350f" text-anchor="middle" font-weight="600">${escHtml(obs.name)}</text>
+        </g>
+      `;
+    }
+
     // Architectural mid-century lowline TV unit elevation (e.g. Castlery Seb: 240mm legs, side doors + open centre shelf)
     const legH = Math.min(obs.height * 0.42, /seb/i.test(obs.name) ? 240 : Math.round(obs.height * 0.34));
     const bodyH = Math.max(80, obs.height - legH);

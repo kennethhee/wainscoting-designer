@@ -368,3 +368,77 @@ export function createStarterProject(): Project {
 export function createStanhopeGardensProject(): Project {
   return createStarterProject();
 }
+
+/** Master Bedroom project: 3700mm Headboard Wall (King Freedom AVA Bed + Chamonix bedsides) & 4600mm Bed 2 Shared Wall */
+export function createMasterBedroomProject(): Project {
+  const trim = { ...DEFAULT_TRIM_SPEC };
+  const bedWidth = 2090;
+  const bedHeight = 1190;
+  const bedsideWidth = 650;
+  const bedsideHeight = 600;
+  const bedX = Math.round((3700 - bedWidth) / 2); // 805 mm centered
+  const gap = 50;
+
+  return {
+    version: 2,
+    unit: 'mm',
+    currentWallIndex: 0,
+    trimDefaults: trim,
+    stockSettings: { ...DEFAULT_STOCK_SETTINGS },
+    unitPrices: { ...DEFAULT_UNIT_PRICES },
+    walls: [
+      createWall(
+        {
+          id: 'wall-master-headboard',
+          name: 'Master Bed — Headboard Wall (3700mm)',
+          wallLength: 3700,
+          wallHeight: 2400,
+          panelCount: 4,
+          targetWidth: 800,
+          obstacles: [
+            {
+              id: 'obs-king-ava-bed',
+              name: 'King Freedom AVA Bed (2090mm)',
+              type: 'furniture',
+              x: bedX,
+              y: 0,
+              width: bedWidth,
+              height: bedHeight
+            },
+            {
+              id: 'obs-bedside-left',
+              name: 'Left Bedside — Chamonix (650mm)',
+              type: 'furniture',
+              x: bedX - gap - bedsideWidth, // 105 mm
+              y: 0,
+              width: bedsideWidth,
+              height: bedsideHeight
+            },
+            {
+              id: 'obs-bedside-right',
+              name: 'Right Bedside — Chamonix (650mm)',
+              type: 'furniture',
+              x: bedX + bedWidth + gap, // 2945 mm
+              y: 0,
+              width: bedsideWidth,
+              height: bedsideHeight
+            }
+          ]
+        },
+        trim
+      ),
+      createWall(
+        {
+          id: 'wall-master-bed2',
+          name: 'Master Bed — Bed 2 Shared Wall (4600mm)',
+          wallLength: 4600,
+          wallHeight: 2400,
+          panelCount: 5,
+          targetWidth: 800,
+          obstacles: []
+        },
+        trim
+      )
+    ]
+  };
+}

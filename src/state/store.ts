@@ -4,6 +4,7 @@ import {
   computeCutList,
   computeProjectTotals,
   computeWallGeometry,
+  createMasterBedroomProject,
   createStanhopeGardensProject,
   createStarterProject,
   createWall,
@@ -432,9 +433,14 @@ class AppStore {
     this.updateActiveWall(trimPatch, true);
   }
 
-  public loadProjectPreset(preset: 'starter' | 'stanhope_gardens'): void {
+  public loadProjectPreset(preset: 'starter' | 'stanhope_gardens' | 'master_bedroom'): void {
     const unit = this.project.unit;
-    const next = preset === 'stanhope_gardens' ? createStanhopeGardensProject() : createStarterProject();
+    const next =
+      preset === 'master_bedroom'
+        ? createMasterBedroomProject()
+        : preset === 'stanhope_gardens'
+          ? createStanhopeGardensProject()
+          : createStarterProject();
     next.unit = unit;
     this.project = cloneProject(next);
     this.ui = { ...this.ui, selectedObstacleId: null, conflictsDismissed: false };
