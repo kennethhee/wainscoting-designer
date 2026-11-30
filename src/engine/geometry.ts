@@ -24,6 +24,7 @@ function layoutSegment(
   let leftMargin = w.marginMode === 'equal' ? spacing : Math.max(0, w.customMargin);
   let rightMargin = leftMargin;
   let panelWidth = 0;
+  let panelWidths: number[] | undefined;
 
   if (isBoardAndBatten) {
     if (w.calcMode === 'target_width') {
@@ -52,6 +53,16 @@ function layoutSegment(
         const interiorSpaces = Math.max(0, numPanels - 1) * spacing;
         panelWidth = (segLen - (leftMargin + rightMargin) - interiorSpaces) / numPanels;
       }
+    } else if (w.calcMode === 'center_feature') {
+      numPanels = 3;
+      leftMargin = w.marginMode === 'equal' ? spacing : Math.max(0, w.customMargin);
+      rightMargin = leftMargin;
+      const minFlank = Math.max(trimW * 2 + 10, 120);
+      const maxCenter = Math.max(100, segLen - leftMargin - rightMargin - 2 * spacing - 2 * minFlank);
+      const centerW = Math.min(Math.max(100, w.targetWidth), maxCenter);
+      const flankW = Math.max(10, (segLen - leftMargin - rightMargin - 2 * spacing - centerW) / 2);
+      panelWidth = centerW;
+      panelWidths = [flankW, centerW, flankW];
     } else if (w.calcMode === 'target_width') {
       const targetW = Math.max(50, w.targetWidth);
       const assumedGap = spacing;
@@ -88,6 +99,7 @@ function layoutSegment(
     segment,
     numPanels,
     panelWidth: Math.max(10, panelWidth),
+    panelWidths,
     spacing: Math.max(0, spacing),
     leftMargin: Math.max(0, leftMargin),
     rightMargin: Math.max(0, rightMargin)
@@ -148,6 +160,7 @@ export function computeWallGeometry(w: Wall): WallGeometry {
 
     for (let i = 0; i < layout.numPanels; i++) {
       globalPanelIdx++;
+      const pWidth = layout.panelWidths?.[i] ?? layout.panelWidth;
       const panelX = isBoardAndBatten
         ? seg.startX + trimW + i * (layout.panelWidth + trimW)
         : currentX;
@@ -166,7 +179,7 @@ export function computeWallGeometry(w: Wall): WallGeometry {
           tier: 'lower',
           x: panelX,
           y: verticalBottom,
-          width: layout.panelWidth,
+          width: pWidth,
           height: lowerH
         });
 
@@ -177,7 +190,7 @@ export function computeWallGeometry(w: Wall): WallGeometry {
           tier: 'upper',
           x: panelX,
           y: verticalBottom + lowerH + gap,
-          width: layout.panelWidth,
+          width: pWidth,
           height: upperH
         });
       } else if (style === 'grid_batten') {
@@ -197,7 +210,7 @@ export function computeWallGeometry(w: Wall): WallGeometry {
             row: r,
             x: panelX,
             y: baseH + r * (bayH + railW),
-            width: layout.panelWidth,
+            width: pWidth,
             height: bayH
           });
         }
@@ -209,13 +222,13 @@ export function computeWallGeometry(w: Wall): WallGeometry {
           tier: 'single',
           x: panelX,
           y: isBoardAndBatten ? baseH : verticalBottom,
-          width: layout.panelWidth,
+          width: pWidth,
           height: isBoardAndBatten ? availableVerticalSpan : availableBoxH
         });
       }
 
       if (!isBoardAndBatten) {
-        currentX += layout.panelWidth + layout.spacing;
+        currentX += pWidth + layout.spacing;
       }
     }
   });

@@ -354,6 +354,24 @@ function renderObstacleSvg(obs: Obstacle, geo: WallGeometry, unit: Unit, isSelec
     `;
   }
 
+  if (/sconce|lamp/i.test(obs.name)) {
+    const cx = obs.x + obs.width / 2;
+    const shadeBottomY = svgY + Math.round(obs.height * 0.45);
+    const backplateY = svgY + Math.round(obs.height * 0.72);
+    const strokeCol = strokeSel ?? '#9a7b3e';
+    return `
+      <g class="svg-obstacle" data-obs-id="${escHtml(obs.id)}" data-tooltip="${escHtml(tip)}">
+        <!-- Soft warm sconce glow -->
+        <circle cx="${cx}" cy="${shadeBottomY - 15}" r="${Math.round(obs.width * 0.8)}" fill="#fde68a" fill-opacity="0.24" />
+        <!-- Linen conical shade -->
+        <polygon points="${cx - obs.width * 0.3},${svgY} ${cx + obs.width * 0.3},${svgY} ${cx + obs.width * 0.48},${shadeBottomY} ${cx - obs.width * 0.48},${shadeBottomY}" fill="#faf6ee" stroke="${strokeCol}" stroke-width="${isSelected ? selStrokeW : 3}" />
+        <!-- Brass stem & circular backplate -->
+        <line x1="${cx}" y1="${shadeBottomY}" x2="${cx}" y2="${svgY + obs.height}" stroke="#b08d47" stroke-width="8" stroke-linecap="round" />
+        <circle cx="${cx}" cy="${backplateY}" r="${Math.round(obs.width * 0.24)}" fill="#c5a059" stroke="#7c5e26" stroke-width="2.5" />
+      </g>
+    `;
+  }
+
   if (/brush/i.test(obs.name)) {
     const slotX = obs.x + obs.width * 0.2;
     const slotY = svgY + obs.height * 0.3;

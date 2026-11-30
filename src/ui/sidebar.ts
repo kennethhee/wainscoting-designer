@@ -227,6 +227,7 @@ export function initSidebar(sidebarEl: HTMLElement): void {
             <option value="auto_count">Exact Panel Count</option>
             <option value="target_width">Target Panel Width</option>
             <option value="fixed_spacing">Fixed Gap Spacing</option>
+            <option value="center_feature">Bed-Framed (Narrow / Wide / Narrow)</option>
           </select>
         </div>
         <div class="form-group" id="grp-panel-count">
@@ -557,9 +558,13 @@ export function renderSidebar(sidebarEl: HTMLElement, snap: ComputedSnapshot): v
     w.style === 'grid_batten' ? 'grid' : 'none';
   (sidebarEl.querySelector('#grp-picture-spacing') as HTMLElement).style.display = isBatten ? 'none' : 'block';
   (sidebarEl.querySelector('#grp-panel-count') as HTMLElement).style.display =
-    w.calcMode === 'target_width' ? 'none' : 'flex';
+    w.calcMode === 'target_width' || w.calcMode === 'center_feature' ? 'none' : 'flex';
   (sidebarEl.querySelector('#grp-target-width') as HTMLElement).style.display =
-    w.calcMode === 'target_width' ? 'flex' : 'none';
+    w.calcMode === 'target_width' || w.calcMode === 'center_feature' ? 'flex' : 'none';
+  const targetWidthLbl = sidebarEl.querySelector<HTMLLabelElement>('label[for="in-target-width"]');
+  if (targetWidthLbl) {
+    targetWidthLbl.textContent = w.calcMode === 'center_feature' ? 'Centre Panel Width' : 'Target Width';
+  }
   (sidebarEl.querySelector('#grp-custom-margin') as HTMLElement).style.display =
     w.marginMode === 'custom' ? 'flex' : 'none';
   (sidebarEl.querySelector('#grp-two-tier') as HTMLElement).style.display = w.twoTier ? 'grid' : 'none';

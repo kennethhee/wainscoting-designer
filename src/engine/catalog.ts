@@ -369,15 +369,27 @@ export function createStanhopeGardensProject(): Project {
   return createStarterProject();
 }
 
-/** Master Bedroom project: 3700mm Headboard Wall (King Freedom AVA Bed + Chamonix bedsides) & 4600mm Bed 2 Shared Wall */
+/** Master Bedroom project: 3700mm Bed-Framed Two-Tier Headboard Wall (King AVA Bed + Chamonix bedsides + sconces) & 4600mm Bed 2 Shared Wall */
 export function createMasterBedroomProject(): Project {
-  const trim = { ...DEFAULT_TRIM_SPEC };
+  const trim: TrimSpec = {
+    ...DEFAULT_TRIM_SPEC,
+    wainscotHeight: 2250,
+    chairRailHeight: 0,
+    spacing: 100,
+    marginBottom: 60,
+    marginTop: 60,
+    twoTier: true,
+    tierRatio: 0.28,
+    tierGap: 110
+  };
   const bedWidth = 2090;
   const bedHeight = 1190;
   const bedsideWidth = 650;
   const bedsideHeight = 600;
   const bedX = Math.round((3700 - bedWidth) / 2); // 805 mm centered
   const gap = 50;
+  const sconceW = 140;
+  const sconceH = 320;
 
   return {
     version: 2,
@@ -393,8 +405,9 @@ export function createMasterBedroomProject(): Project {
           name: 'Master Bed — Headboard Wall (3700mm)',
           wallLength: 3700,
           wallHeight: 2400,
-          panelCount: 4,
-          targetWidth: 800,
+          calcMode: 'center_feature',
+          panelCount: 3,
+          targetWidth: 2000, // 650mm flanking boxes + 2000mm centre bed-framed box
           obstacles: [
             {
               id: 'obs-king-ava-bed',
@@ -422,6 +435,24 @@ export function createMasterBedroomProject(): Project {
               y: 0,
               width: bedsideWidth,
               height: bedsideHeight
+            },
+            {
+              id: 'obs-sconce-left',
+              name: 'Left Brass Wall Sconce',
+              type: 'other',
+              x: 425 - sconceW / 2, // centered in 100..750mm left flanking box
+              y: 1220,
+              width: sconceW,
+              height: sconceH
+            },
+            {
+              id: 'obs-sconce-right',
+              name: 'Right Brass Wall Sconce',
+              type: 'other',
+              x: 3275 - sconceW / 2, // centered in 2950..3600mm right flanking box
+              y: 1220,
+              width: sconceW,
+              height: sconceH
             }
           ]
         },
@@ -433,6 +464,7 @@ export function createMasterBedroomProject(): Project {
           name: 'Master Bed — Bed 2 Shared Wall (4600mm)',
           wallLength: 4600,
           wallHeight: 2400,
+          calcMode: 'auto_count',
           panelCount: 5,
           targetWidth: 800,
           obstacles: []

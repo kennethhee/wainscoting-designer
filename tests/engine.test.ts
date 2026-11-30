@@ -299,13 +299,24 @@ describe('Migrations & Catalog Provenance', () => {
     expect(PAINT_PRESETS.dulux_antique_white?.hex).toBe('#f4efe6');
   });
 
-  it('builds the Master Bedroom preset with 3700mm headboard wall and 4600mm shared wall', () => {
+  it('builds the Master Bedroom preset with bed-framed two-tier 3700mm headboard wall and 4600mm shared wall', () => {
     const master = createMasterBedroomProject();
     expect(master.walls).toHaveLength(2);
-    expect(master.walls[0]?.wallLength).toBe(3700);
+    const headboard = master.walls[0]!;
+    expect(headboard.wallLength).toBe(3700);
+    expect(headboard.calcMode).toBe('center_feature');
+    expect(headboard.twoTier).toBe(true);
     expect(master.walls[1]?.wallLength).toBe(4600);
-    expect(master.walls[0]?.obstacles).toHaveLength(3);
-    for (const obs of master.walls[0]!.obstacles) {
+    expect(headboard.obstacles).toHaveLength(5);
+
+    const geo = computeWallGeometry(headboard);
+    // 3 columns (650mm / 2000mm / 650mm) x 2 tiers = 6 panels, 0 conflicts with sconces
+    expect(geo.panels).toHaveLength(6);
+    const upperWidths = geo.panels.filter((p) => p.tier === 'upper').map((p) => p.width);
+    expect(upperWidths).toEqual([650, 2000, 650]);
+    expect(geo.conflicts).toHaveLength(0);
+
+    for (const obs of headboard.obstacles) {
       expect(obs.x).toBeGreaterThanOrEqual(0);
       expect(obs.x + obs.width).toBeLessThanOrEqual(3700);
     }

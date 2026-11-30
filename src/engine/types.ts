@@ -9,7 +9,7 @@ export type WainscotStyle =
   | 'raised_panel'
   | 'beadboard';
 
-export type CalcMode = 'auto_count' | 'target_width' | 'fixed_spacing';
+export type CalcMode = 'auto_count' | 'target_width' | 'fixed_spacing' | 'center_feature';
 export type MarginMode = 'equal' | 'custom';
 export type PaintScope = 'auto' | 'full_wall' | 'wainscot_only';
 export type Sheen = 'matte' | 'low_sheen' | 'satin' | 'semi_gloss' | 'gloss';
@@ -152,6 +152,8 @@ export interface SegmentLayout {
   segment: WallSegment;
   numPanels: number;
   panelWidth: number;
+  /** Optional per-panel widths when panels are asymmetric (e.g. center_feature: [flank, center, flank]) */
+  panelWidths?: number[];
   spacing: number;
   leftMargin: number;
   rightMargin: number;
