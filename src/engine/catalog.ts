@@ -247,7 +247,7 @@ export const STYLE_PRESETS: Record<string, Partial<TrimSpec> & { label: string; 
 };
 
 export const DEFAULT_TRIM_SPEC: TrimSpec = {
-  wainscotHeight: 950,
+  wainscotHeight: 800,
   baseboardHeight: 138,
   chairRailHeight: 50,
   corniceHeight: 90,
@@ -331,7 +331,7 @@ export function createStarterProject(): Project {
               name: tv.name,
               type: 'tv',
               x: Math.round((2970 - tv.widthMm) / 2), // 857 mm centered
-              y: 1050, // 100 mm above 950 mm chair rail
+              y: 900, // 100 mm above 800 mm Rule-of-Thirds chair rail
               width: tv.widthMm,
               height: tv.heightMm
             },
@@ -349,7 +349,7 @@ export function createStarterProject(): Project {
               name: 'Deta Brush Wall Plate (Behind TV)',
               type: 'outlet',
               x: 1435, // Vertically aligned with Bottom TV Outlet in same stud bay
-              y: 1180, // Lower third of TV, clear of UltraSlim mount above
+              y: 1030, // Lower third of TV (130 mm above TV bottom), clear of UltraSlim mount above
               width: 118,
               height: 74
             },

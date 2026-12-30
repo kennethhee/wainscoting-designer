@@ -53,7 +53,7 @@ export interface ComputedSnapshot {
 
 type Listener = (snap: ComputedSnapshot) => void;
 
-const STORAGE_KEY_V2 = 'wainscot-studio-v2-seb';
+const STORAGE_KEY_V2 = 'wainscot-studio-v2-rot800';
 const THEME_KEY = 'wainscot-theme';
 const HISTORY_LIMIT = 100;
 
